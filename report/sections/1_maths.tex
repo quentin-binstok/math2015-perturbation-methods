@@ -1,0 +1,100 @@
+\section{Asymptotic solutions and composite solution}
+
+The location of the boundary layer first needs to be determined. For this, the sign of the coefficient of $y'(x)$ needs to be considered. It is $(-2 x^2 + 1)$, which is strictly negative for $x \in [0, 1]$. Thus, the boundary layer is located near $x = 1$.
+
+In the following, first the solution of the outer region will be determined, and then the one of the inner layer. In the end, higher-order matching will be used to determine the remaining constants.
+
+\subsection{Outer region}
+
+To determine the solution of the outer region, the ansatz
+\begin{equation}
+    y = y_0 + \eps y_1 + O(\eps^2)
+\end{equation}
+can be used. Introducing it in \autoref{eq:given} gives the equation
+\begin{equation}
+    \eps y_0'' (x) - 2 (x^2 + 1)(y_0' (x) + \eps y_1'(x)) + 1 = O(\eps^2)
+\end{equation}
+as only the terms up to order $\eps$ are kept. The associated boundary conditions are
+\begin{equation}
+    y_0(0) = 0, \qquad y_1(0) = 0
+\end{equation}
+as the boundary condition in $x = 1$ is associated to the boundary layer, and thus should not be taken into account here.
+
+At the leading order, the problem is then written
+\begin{align}
+    \begin{cases}
+        -2 (x^2 + 1)y_0'(x) + 1 = 0 \\
+        y_0(0) = 0.
+    \end{cases}
+\end{align}
+
+From the equation, it can be deduced that
+\begin{equation}
+    y_0(x) = \frac12 \arctan(x) + A
+    \label{eq:outer-y0}
+\end{equation}
+where $A$ is a constant. It can be determined using the boundary condition, which gives $A = 0$.
+
+At the next order, the problem is
+\begin{align}
+    \begin{cases}
+        y_0''(x) - 2(x^2 + 1)y_1'(x) = 0 \\
+        y_1(0) = 0.
+    \end{cases}
+\end{align}
+Using the solution from \autoref{eq:outer-y0}, $y_0''$ can be subsituted, and thus the equation becomes
+\begin{equation}
+    y_1'(x) = \frac{-x}{2(1 + x^2)^3}.
+\end{equation}
+By integrating both sides, and using the change of variables
+\begin{equation}
+    u = 1 + x^2, \qquad \dd u = 2x \, \dd x,
+\end{equation}
+the solution of this equation can be obtained, which is
+\begin{equation}
+    y_1(x) = \frac{1}{8(1 + x^2)^2} + B,
+\end{equation}
+with $B$ a constant. As $y_1(0) = \frac18 + B$, it is deduced that $B = -\frac18$.
+
+The solution of \autoref{eq:given} in the outer region is then
+\begin{equation}
+    y_{\text{out}} = \frac12 \arctan(x) + \eps \left( \frac{1}{8 (1 + x^2)^2} - \frac18 \right) + O(\eps^2).
+    \label{eq:yout}
+\end{equation}
+
+\subsection{Boundary layer}
+
+To solve \autoref{eq:given} in the inner layer, a rescaling of the variables will first be introduced. Afterwards, an ansatz will be used, as for the outer region.
+
+\newcommand{\tx}{\tilde x}
+\newcommand{\ty}{\tilde y}
+
+Let $\tilde x$ be such that
+\begin{equation}
+    \tilde x = \frac{1 - x}{\delta},
+\end{equation}
+with $\tilde x = O(1)$, and $\delta = o(1)$. Introducing this change of variable in \autoref{eq:given}, the equation becomes
+\begin{equation}
+    \frac{\eps}{\delta^2} \tilde y''(\tx) + \left( \frac{4}{\delta} + 2 \delta \tx^2 - 4\tx \right) \ty'(\tx) + 1 = 0.
+    \label{eq:inner-delta}
+\end{equation}
+
+It can be seen that if $\delta = \eps$, the terms $\frac{\eps}{\delta^2}\ty''(\tx)$ and $\frac{4}{\delta}\ty'(\tx)$ are of the same order, and they are the leading terms. From this, \autoref{eq:inner-delta} becomes
+\begin{equation}
+    \ty''(\tx) + (4 - 4\eps \tx + 2 \eps^2 \tx) \ty'(\tx) + \eps = 0.
+    \label{eq:inner-eq}
+\end{equation}
+The term $2 \eps^2 \tx$ can be neglected.
+
+It is now possible to introduce an ansatz for $\ty$, which is
+\begin{equation}
+    \ty = \ty_0 + \eps \ty_1 + O(\eps^2).
+\end{equation}
+Introducing it in \autoref{eq:inner-eq} gives
+\begin{equation}
+    \ty''_0 + 4\ty'_0 + \eps \left( \ty''_1 - 4 \tx \ty_0 + 4\ty'_1 + 1 \right) = O(\eps^2).
+\end{equation}
+The associated boundary condition are
+\begin{equation}
+    \ty (\tx = 0) = 0\quad \Leftrightarrow\quad \ty_0(0) = 0, \ \ty_1(0) = 0.
+\end{equation}

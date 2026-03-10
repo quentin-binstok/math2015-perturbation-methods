@@ -1,0 +1,50 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{utils}
+\usepackage[backend=biber,style=ieee]{biblatex}
+\addbibresource{references.bib}  % your bibliography file
+
+\usepackage{indentfirst}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0pt}
+
+% Example of colored box
+\newtcolorbox{mybox}{
+colback=blue!5,
+colframe=blue!75,
+title=Note,
+boxrule=0.8pt,
+arc=4pt,
+left=2mm, right=2mm, top=1mm, bottom=1mm
+}
+
+\renewcommand{\equationautorefname}{Eq.}
+\renewcommand{\figureautorefname}{Fig.}
+\renewcommand{\tableautorefname}{Tab.}
+\renewcommand{\sectionautorefname}{Sec.}
+\renewcommand{\subsectionautorefname}{Sec.}
+
+% use \ten for tensors, \vect for vectors
+
+% there are \begin{theorem}, \begin{definition}, envs
+% \begin{proof} is also a thing
+
+% use \begin{equation} for numbered equations
+% \being{align*} for multiline without numbering
+% \begin{align} for multiline with numbering
+% \begin{align} + \nonumber to have some lines numbered only
+
+% \label{} inside the environment to be able to reference
+% \autoref{} to reference
+
+\begin{document}
+
+\input{cover/cover}
+
+
+\input{sections/introduction}
+\input{sections/1_maths.tex}
+
+% \printbibliography
+
+\end{document}

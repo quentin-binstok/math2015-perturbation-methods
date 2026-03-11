@@ -43,8 +43,48 @@ def ymatch(x, eps):
     return np.pi / 8 + (x - 1) / 4 - eps * 3 / 32
 
 
-def ycomposite(x, eps):
-    return yout(x, eps) + yin(x, eps) - ymatch(x, eps)
+def ycomposite_precise(x, eps):
+    # return yout(x, eps) + yin(x, eps) - ymatch(x, eps)
+    return (
+        -np.pi / 4 * (1 - x) ** 2 / eps * np.exp(4 * (x - 1) / eps)
+        + 0.5 * np.arctan(x)
+        - np.pi / 8 * (2 - x) * np.exp(4 * (x - 1) / eps)
+        + eps * (1 / (8 * (1 + x**2) ** 2) - 1 / 8 + 3 / 32 * np.exp(4 * (x - 1) / eps))
+    )
+
+
+def ycomposite_imprecise(x, eps):
+    # return yout(x, eps) + yin(x, eps) - ymatch(x, eps)
+    return (
+        -np.pi / 4 * (1 - x) ** 2 / eps * np.exp(4 * (x - 1) / eps)
+        + 0.5 * np.arctan(x)
+        - np.pi / 8 * (2 - x) * np.exp(4 * (x - 1) / eps)
+        # + eps * (1 / (8 * (1 + x**2) ** 2) - 1 / 8 + 3 / 32 * np.exp(4 * (x - 1) / eps))
+    )
+
+
+def simu_precise(eps):
+    x = np.linspace(0, 1, 1000)
+    y_0 = np.ones((2, x.size))
+    res = solve_bvp(lambda x, y: fun(x, y, eps), bc, x, y_0)
+
+    fig, ax = plt.subplots(figsize=(10, 7))
+
+    x_plot = np.linspace(0, 1, 10000)
+    y_plot = res.sol(x_plot)[0]
+
+    ax.plot(x_plot, y_plot, "--", label="Exact solution", linewidth=1)
+    ax.plot(x_plot, yout(x_plot, eps), label=r"$y_{out}$", linewidth=0.7)
+    ax.plot(x_plot, yin(x_plot, eps), label=r"$y_{in}$", linewidth=0.7)
+    ax.plot(x_plot, ycomposite_precise(x_plot, eps), label=r"$y_{comp}$", linewidth=0.7)
+    ax.tick_params(axis="both", which="major", labelsize=12)
+    ax.tick_params(axis="both", which="minor", labelsize=12)
+
+    ax.set_xlabel(r"$x$", fontsize=20)
+    ax.set_ylabel(r"y", fontsize=20)
+
+    plt.legend(fontsize=20)
+    plt.savefig("simu_eps_precise" + str(eps) + ".pdf")
 
 
 def simu(eps):
@@ -58,21 +98,27 @@ def simu(eps):
     y_plot = res.sol(x_plot)[0]
 
     ax.plot(x_plot, y_plot, "--", label="Exact solution", linewidth=1)
-    ax.plot(x_plot, yout(x_plot, eps), label=r"$y_{out}$", linewidth=0.7)
-    ax.plot(x_plot, yin(x_plot, eps), label=r"$y_{in}$", linewidth=0.7)
-    ax.plot(x_plot, ycomposite(x_plot, eps), label=r"$y_{comp}$", linewidth=0.7)
+    # ax.plot(x_plot, yout(x_plot, eps), label=r"$y_{out}$", linewidth=0.7)
+    # ax.plot(x_plot, yin(x_plot, eps), label=r"$y_{in}$", linewidth=0.7)
+    ax.plot(
+        x_plot, ycomposite_imprecise(x_plot, eps), label=r"$y_{comp}$", linewidth=0.7
+    )
     ax.tick_params(axis="both", which="major", labelsize=12)
     ax.tick_params(axis="both", which="minor", labelsize=12)
 
-    ax.set_xlabel(r"$x$", fontsize=16)
-    ax.set_ylabel(r"y", fontsize=16)
+    ax.set_xlabel(r"$x$", fontsize=20)
+    ax.set_ylabel(r"y", fontsize=20)
 
-    plt.legend(fontsize=16)
-    plt.savefig("simu_eps_" + str(eps) + ".svg")
+    plt.legend(fontsize=20)
+    plt.savefig("simu_eps_" + str(eps) + ".pdf")
 
 
 def main():
-    eps = [0.01, 0.05, 0.1, 0.2]
+    eps = [0.01, 0.05, 0.1, 0.2, 0.3, 0.5]
+    for e in eps:
+        simu_precise(e)
+
+    eps = [0.05, 0.1, 0.2]
     for e in eps:
         simu(e)
 

@@ -185,6 +185,7 @@ which allows to approximate \autoref{eq:yout} as
 However, $x - 1$ is very small near $x = 1$. Thus, $\eps (x - 1)$ can be neglected, and $y_{\text{out}}$ then becomes, near $x  =1$,
 \begin{equation}
     y_{\text{out}} \simeq \frac{\pi}{8} + \frac{x - 1}{4} - \eps \frac{3}{32}.
+    \label{eq:yout-approx}
 \end{equation}
 
 Afterwards, an approximation of $\ty_{\text{in}}$ must be obtained as $\tx$ becomes big. As $e^{-4\tx}$ then becomes transcendentally small, \autoref{eq:inner-sol} can be approximated as
@@ -194,4 +195,44 @@ Afterwards, an approximation of $\ty_{\text{in}}$ must be obtained as $\tx$ beco
 This function can be written in terms of $x$, which gives
 \begin{equation}
     y_{\text{in}}(x) \simeq -C - \eps D + \frac{x - 1}{4}.
+    \label{eq:yin-approx}
 \end{equation}
+
+The approximations obtained in \autoref{eq:yout-approx} and \autoref{eq:yin-approx} must be equal at each order. Thus,
+\begin{align}
+    \begin{cases}
+        C = - \frac{\pi}{8} \\
+        D = \frac{3}{32}.
+    \end{cases}
+\end{align}
+
+Then, the solution in the boundary layer is
+\begin{align}
+    y_{\text{in}} &= - \frac{\pi}{8} \left( e^{\frac{4}{\eps} (x - 1)} - 1 \right) + \eps \left( \frac{3}{32} - \frac{\pi}{8} \frac{1 - x}{\eps} - \frac{\pi}{4} \frac{(1 - x)^2}{\eps^2} \right) e^{\frac{4}{\eps} (x-1)} - \eps \frac{3}{32} - \frac{1 - x}{4} \\
+    &= \frac{\pi}{8} + \left( -\frac{\pi}{8} - \frac{\pi}{8} (1 - x) \right) e^{\frac{4}{\eps} (x - 1)} + \frac{x - 1}{4} - \eps \frac{3}{32} \left( 1 - e^{\frac{4}{\eps}(x- 1)} \right) - \frac{\pi}{4} \frac{(1 - x)^2}{\eps} e^{\frac{4}{\eps}(x - 1)}
+    \label{eq:yin}
+\end{align}
+
+\subsection{Composite solution}
+
+\newcommand{\yc}{y_{\text{comp}}}
+\newcommand{\yin}{y_{\text{in}}}
+\newcommand{\yout}{y_{\text{out}}}
+\newcommand{\ym}{y_{\text{match}}}
+
+It is known that the composite solution is of the form
+\begin{equation}
+    \yc(x) = \yout(x) + \yin(x) - \ym(x),
+\end{equation}
+where $\ym$ is the asymptotic value of the solution in the overlap region. It needs to be substracted once, as both $\yin$ and $\yout$ take it into account. Its value can be known from \autoref{eq:yout-approx}, thus
+\begin{equation}
+    \ym(x) = \frac{\pi}{8} + \frac{x - 1}{4} - \eps \frac{3}{32}.
+\end{equation}
+
+The complete solution can then be determined, giving
+\begin{align}
+    \yc(x) &= \frac12 \arctan(x) + \eps \left( \frac{1}{8(1 + x^2)^2} - \frac{1}{8} \right) + \frac{\pi}{8} + \left( -\frac{\pi}{8} - \frac{\pi}{8} (1 - x) \right) e^{\frac{4}{\eps} (x - 1)} + \frac{x - 1}{4} \nonumber \\
+    & \qquad \quad- \eps \frac{3}{32} \left( 1 - e^{\frac{4}{\eps}(x- 1)} \right) - \frac{\pi}{4} \frac{(1 - x)^2}{\eps} e^{\frac{4}{\eps}(x - 1)} - \frac{\pi}{8} - \frac{x - 1}{4} + \eps \frac{3}{32} \\
+    &= - \frac{\pi}{4} \frac{(1 - x)^2}{\eps} e^{\frac{4}{\eps}(x - 1)} + \frac12 \arctan(x) - \frac{\pi}{8} \left( 2 - x \right) e^{\frac{4}{\eps}(x - 1)} \nonumber \\
+    &\qquad \quad+ \eps \left( \frac{1}{8 (1 + x^2)^2} - \frac18 + \frac{3}{32} e^{\frac{4}{\eps}(x - 1)} \right)
+\end{align}

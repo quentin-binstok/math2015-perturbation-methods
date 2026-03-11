@@ -1,2 +1,3 @@
 *.svg
+report/figures/*
 report.pdf

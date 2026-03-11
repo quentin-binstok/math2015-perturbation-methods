@@ -1,0 +1,69 @@
+\section{Numerical results}
+
+The composite solution has been compared to numerical solutions obtained with \tt solve\_bvp\normalfont\ for several values of $\eps$, as shown in \autoref{fig:graphs}. Up to $\eps = 0.2$, the asymptotic solution and the numerical one coincide on the graph. At $\eps = 0.2$, a small deviation from the numerical solution can be observed near the maximum of the curve. For greater values of $\eps$, this difference amplifies.
+
+However, the asymptotic solution remains quite good, even for $\eps = 0.5$. This is quite surprising, as the method used to obtain it rests on $\eps$ being much smaller than $1$. Such precision is due to the term of order $\eps$. Indeed, when only the leading order is considered, the composite solution becomes much more approximate, as seen in \autoref{fig:graphs-imprecise}.
+
+\begin{figure}
+    \centering
+    \begin{subfigure}{0.495\linewidth}
+        \includegraphics[width=\linewidth]{figures/simu_eps_precise0.01.pdf}
+        \caption{$\eps = 0.01$}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.495\linewidth}
+        \includegraphics[width=\linewidth]{figures/simu_eps_precise0.05.pdf}
+        \caption{$\eps = 0.05$}
+    \end{subfigure}
+
+    \hfill
+
+    \begin{subfigure}{0.495\linewidth}
+        \includegraphics[width=\textwidth]{figures/simu_eps_precise0.1.pdf}
+        \caption{$\eps = 0.1$}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.495\linewidth}
+        \includegraphics[width=\textwidth]{figures/simu_eps_precise0.2.pdf}
+        \caption{$\eps = 0.2$}
+    \end{subfigure}
+
+    \hfill
+
+    \begin{subfigure}{0.495\linewidth}
+        \includegraphics[width=\textwidth]{figures/simu_eps_precise0.3.pdf}
+        \caption{$\eps = 0.3$}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.495\linewidth}
+        \includegraphics[width=\textwidth]{figures/simu_eps_precise0.5.pdf}
+        \caption{$\eps = 0.5$}
+    \end{subfigure}
+
+    \caption{The exact solution of \autoref{eq:given} compared with the solutions of the outer region and boundary layer, and with the composite solution up to order $\eps$, for several values of $\eps$.}
+    \label{fig:graphs}
+\end{figure}  
+
+\begin{figure}
+    \centering
+    \begin{subfigure}{0.495\linewidth}
+        \includegraphics[width=\linewidth]{figures/simu_eps_0.05.pdf}
+        \caption{$\eps = 0.05$}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.495\linewidth}
+        \includegraphics[width=\linewidth]{figures/simu_eps_0.1.pdf}
+        \caption{$\eps = 0.1$}
+    \end{subfigure}
+
+    \hfill
+
+    \begin{subfigure}{0.495\linewidth}
+        \includegraphics[width=\textwidth]{figures/simu_eps_0.2.pdf}
+        \caption{$\eps = 0.2$}
+    \end{subfigure}
+
+
+    \caption{The exact solution of \autoref{eq:given} compared with the composite solution at the leading order, for several values of $\eps$.}
+    \label{fig:graphs-imprecise}
+\end{figure}  

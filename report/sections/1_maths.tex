@@ -92,9 +92,106 @@ It is now possible to introduce an ansatz for $\ty$, which is
 \end{equation}
 Introducing it in \autoref{eq:inner-eq} gives
 \begin{equation}
-    \ty''_0 + 4\ty'_0 + \eps \left( \ty''_1 - 4 \tx \ty_0 + 4\ty'_1 + 1 \right) = O(\eps^2).
+    \ty''_0 + 4\ty'_0 + \eps \left( \ty''_1 - 4 \tx \ty'_0 + 4\ty'_1 + 1 \right) = O(\eps^2).
 \end{equation}
-The associated boundary condition are
+The associated boundary conditions are
 \begin{equation}
     \ty (\tx = 0) = 0\quad \Leftrightarrow\quad \ty_0(0) = 0, \ \ty_1(0) = 0.
+\end{equation}
+
+At the leading order, the problem is
+\begin{align}
+    \begin{cases}
+        \ty_0'' + 4 \ty_0' = 0 \\
+        \ty_0(0) = 0,
+    \end{cases}
+\end{align}
+which is solved by
+\begin{equation}
+    \ty_0(\tx) = C(e^{-4 \tx} - 1),
+\end{equation}
+where $C$ is a constant that will need to be determined via matching.
+
+At order $\eps$, the problem is
+\begin{align}
+    \begin{cases}
+        \ty_1'' + 4 \ty_1' = -16 C \tx e^{-4 \tx} - 1 \\
+        \ty_1(0) = 0.
+    \end{cases}
+    \label{eq:inner-eps}
+\end{align}
+
+The homogenous equation associated to this problem is
+\begin{equation}
+    \ty_{1, h}'' + 4\ty_{1,h}' = 0,
+\end{equation}
+which admits as solution
+\begin{equation}
+    \ty_{1,h}(\tx) = D e^{-4\tx} + E,
+\end{equation}
+with $D$ and $E$ constants.
+
+\newcommand{\typ}{\ty_{1,p}}
+
+A particular solution of \autoref{eq:inner-eps} can be of the form
+\begin{equation}
+    \ty_{1,p} (\tx) = (F \tx + G\tx^2) e^{-4 \tx} + H \tx,
+\end{equation}
+with $F$, $G$ and $H$ constants. Introducing this in \autoref{eq:inner-eps} gives
+\begin{equation}
+    \typ'' + 4\typ' = \left[ \left( 4G - 8F \right) + \left( -8G \right)\tx \right] e^{-4 \tx} + 4H = -16C\tx e^{-4 \tx} - 1,
+\end{equation}
+which gives the system of equations
+\begin{align}
+    \begin{cases}
+        4G - 8F = 0 \\
+        -8G = -16C \\
+        4H = - 1,
+    \end{cases}
+\end{align}
+and thus $F = C$, $G = 2C$, and $H = -1 / 4$. From this, it is concluded that the particular solution is
+\begin{equation}
+    \typ (\tx) = (C\tx + 2C \tx^2)e^{-4\tx} - \frac{\tx}{4}.
+\end{equation}
+
+The solution at order $\eps$ is thus
+\begin{equation}
+    \ty_1(\tx) = (D + C\tx + 2C\tx^2) e^{-4\tx} + E - \frac{\tx}{4}.
+\end{equation}
+As the boundary condition is $\ty_1(0) = 0$, $D = -E$, and then the solution becomes
+\begin{equation}
+    \ty_1(\tx) = (D + 2C\tx + 2C\tx^2)e^{-4\tx} - D - \frac{\tx}{4}.
+\end{equation}
+
+The solution in the boundary layer is thus
+\begin{equation}
+    \ty_{\text{in}}(\tx) = C(e^{-4\tx} - 1) + \eps (D + C\tx + 2C\tx^2)e^{-4\tx} - \eps D - \eps \frac{\tx}{4}.
+    \label{eq:inner-sol}
+\end{equation}
+
+\subsection{Higher-order matching}
+
+It is now needed to determine the constants $C$ and $D$ in \autoref{eq:inner-sol}. From this, it will be possible to obtain a composite solution to the problem, which will be valid for $x \in [0, 1]$.
+
+First, the solution of the outer region must be linearized near $x = 1$. Using Taylor's formula, it can be obtained that
+\begin{align}
+    \arctan x &= \frac{\pi}{4} + \frac{x - 1}{2} + O(x^2), \\
+    \frac{1}{(1 + x^2)^2} &= \frac14 - \frac{x - 1}{2} + O(x^2),
+\end{align}
+which allows to approximate \autoref{eq:yout} as
+\begin{equation}
+    y_{\text{out}} \simeq \frac{\pi}{8} + \frac{x - 1}{4} + \eps \left( - \frac{x - 1}{16} - \frac{3}{32} \right).
+\end{equation}
+However, $x - 1$ is very small near $x = 1$. Thus, $\eps (x - 1)$ can be neglected, and $y_{\text{out}}$ then becomes, near $x  =1$,
+\begin{equation}
+    y_{\text{out}} \simeq \frac{\pi}{8} + \frac{x - 1}{4} - \eps \frac{3}{32}.
+\end{equation}
+
+Afterwards, an approximation of $\ty_{\text{in}}$ must be obtained as $\tx$ becomes big. As $e^{-4\tx}$ then becomes transcendentally small, \autoref{eq:inner-sol} can be approximated as
+\begin{equation}
+    \ty_{\text{in}} (\tx) \simeq -C - \eps D - \eps \frac{\tx}{4}.
+\end{equation}
+This function can be written in terms of $x$, which gives
+\begin{equation}
+    y_{\text{in}}(x) \simeq -C - \eps D + \frac{x - 1}{4}.
 \end{equation}

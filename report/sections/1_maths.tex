@@ -1,6 +1,6 @@
 \section{Asymptotic solutions and composite solution}
 
-The location of the boundary layer first needs to be determined. For this, the sign of the coefficient of $y'(x)$ needs to be considered. It is $(-2 x^2 + 1)$, which is strictly negative for $x \in [0, 1]$. Thus, the boundary layer is located near $x = 1$.
+The location of the boundary layer first needs to be determined. For this, the sign of the coefficient of $y'(x)$ needs to be considered. It is $-(2 x^2 + 1)$, which is strictly negative for $x \in [0, 1]$. Thus, the boundary layer is located near $x = 1$.
 
 In the following, first the solution of the outer region will be determined, and then the one of the inner layer. In the end, higher-order matching will be used to determine the remaining constants.
 
@@ -175,8 +175,8 @@ It is now needed to determine the constants $C$ and $D$ in \autoref{eq:inner-sol
 
 First, the solution of the outer region must be linearized near $x = 1$. Using Taylor's formula, it can be obtained that
 \begin{align}
-    \arctan x &= \frac{\pi}{4} + \frac{x - 1}{2} + O(x^2), \\
-    \frac{1}{(1 + x^2)^2} &= \frac14 - \frac{x - 1}{2} + O(x^2),
+    \arctan x &= \frac{\pi}{4} + \frac{x - 1}{2} + O((x - 1)^2), \\
+    \frac{1}{(1 + x^2)^2} &= \frac14 - \frac{x - 1}{2} + O((x - 1)^2),
 \end{align}
 which allows to approximate \autoref{eq:yout} as
 \begin{equation}

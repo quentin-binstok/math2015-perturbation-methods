@@ -59,7 +59,6 @@ def ycomposite_imprecise(x, eps):
         -np.pi / 4 * (1 - x) ** 2 / eps * np.exp(4 * (x - 1) / eps)
         + 0.5 * np.arctan(x)
         - np.pi / 8 * (2 - x) * np.exp(4 * (x - 1) / eps)
-        # + eps * (1 / (8 * (1 + x**2) ** 2) - 1 / 8 + 3 / 32 * np.exp(4 * (x - 1) / eps))
     )
 
 
@@ -98,8 +97,6 @@ def simu(eps):
     y_plot = res.sol(x_plot)[0]
 
     ax.plot(x_plot, y_plot, "--", label="Exact solution", linewidth=1)
-    # ax.plot(x_plot, yout(x_plot, eps), label=r"$y_{out}$", linewidth=0.7)
-    # ax.plot(x_plot, yin(x_plot, eps), label=r"$y_{in}$", linewidth=0.7)
     ax.plot(
         x_plot, ycomposite_imprecise(x_plot, eps), label=r"$y_{comp}$", linewidth=0.7
     )
